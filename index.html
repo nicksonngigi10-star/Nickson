@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta name="google-site-verification" content="iB02PHOCx5OMBHTj-ZzrBwBY44G6pheKcwlavZkh6O8" />
@@ -114,23 +114,129 @@
       display: block;
     }
 
-    /* Full Width Hero Cover on Home Page */
-    .full-width-hero {
-      width: 100vw;
-      position: relative;
-      left: 50%;
-      right: 50%;
-      margin-left: -50vw;
-      margin-right: -50vw;
-      overflow: hidden;
+    /* Full-Screen Home Video Stage */
+    body.home-active main {
+      max-width: none;
+      padding: 0;
+      margin: 0;
     }
 
-    .hero-img-full {
+    body.home-active footer {
+      display: none;
+    }
+
+    .home-video-stage {
+      position: relative;
       width: 100%;
-      height: auto;
-      max-height: 550px;
+      height: calc(100vh - 73px);
+      height: calc(100dvh - 73px);
+      min-height: 520px;
+      overflow: hidden;
+      background-color: #000000;
+    }
+
+    .home-bg-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
       object-fit: cover;
+      object-position: center;
       display: block;
+    }
+
+    .home-video-vignette {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to top, rgba(0, 0, 0, 0.78) 0%, rgba(0, 0, 0, 0.18) 45%, rgba(0, 0, 0, 0.35) 100%);
+      pointer-events: none;
+    }
+
+    .home-overlay {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 36px 24px 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .home-kicker {
+      background-color: #e50914;
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 3px;
+    }
+
+    .home-headline {
+      font-size: clamp(2.4rem, 6vw, 4.75rem);
+      font-weight: 900;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      line-height: 1.02;
+      text-shadow: 0 6px 24px rgba(0, 0, 0, 0.65);
+    }
+
+    .home-subline {
+      max-width: 580px;
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      color: #e5e7eb;
+      line-height: 1.5;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
+    }
+
+    .home-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .home-btn-primary {
+      background-color: #e50914;
+      color: #ffffff;
+      border: none;
+      padding: 12px 22px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .home-btn-primary:hover {
+      background-color: #b20710;
+      transform: translateY(-1px);
+    }
+
+    .home-btn-secondary {
+      background-color: rgba(11, 19, 43, 0.78);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      padding: 12px 20px;
+      border-radius: 4px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .home-btn-secondary:hover {
+      background-color: rgba(255, 255, 255, 0.16);
+      border-color: #ffffff;
     }
 
     /* Main Content Area */
@@ -151,14 +257,8 @@
       display: block;
     }
 
-    .hero-title {
-      font-size: 3.5rem;
-      font-weight: 900;
-      letter-spacing: 4px;
-      text-transform: uppercase;
-      color: #ffffff;
-      margin: 25px 0 15px 0;
-      text-align: center;
+    #home.content-section {
+      padding: 0;
     }
 
     .section-title {
@@ -198,19 +298,11 @@
       box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
     }
 
-    .home-card-img {
-      width: 100%;
-      height: 180px;
-      object-fit: cover;
-      border-radius: 6px;
-      margin-bottom: 12px;
-    }
-
     /* Universal Responsive Embed Containers */
     .video-container {
       position: relative;
       width: 100%;
-      padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+      padding-bottom: 56.25%;
       height: 0;
       overflow: hidden;
       border-radius: 8px;
@@ -441,8 +533,20 @@
         color: #ffffff;
       }
 
-      .hero-title {
-        font-size: 2.2rem;
+      .home-video-stage {
+        height: calc(100vh - 67px);
+        height: calc(100dvh - 67px);
+        min-height: 460px;
+      }
+
+      .home-overlay {
+        padding: 24px 18px 34px;
+        align-items: center;
+        text-align: center;
+      }
+
+      .home-actions {
+        justify-content: center;
       }
 
       .bold-title {
@@ -468,7 +572,7 @@
     }
   </style>
 </head>
-<body>
+<body class="home-active">
 
   <!-- Top Header (Red) -->
   <header>
@@ -484,11 +588,11 @@
         <li><a href="#" onclick="showPage('politics')">Politics</a></li>
         <li><a href="#" onclick="showPage('agriculture')">Agriculture</a></li>
         <li><a href="#" onclick="showPage('education')">Education</a></li>
-        <!-- <li><a href="#" onclick="showPage('religious')">Religious</a></li> --!>
+        <!-- <li><a href="#" onclick="showPage('religious')">Religious</a></li> -->
         <li><a href="#" onclick="showPage('opinion')">Opinion</a></li>
         <li><a href="#" onclick="showPage('sports')">Sports</a></li>
         <li><a href="#" onclick="showPage('history')">History</a></li>
-        <!-- <li><a href="#" onclick="showPage('health')">Health</a></li> --!>
+        <!-- <li><a href="#" onclick="showPage('health')">Health</a></li> -->
         
         <li class="dropdown">
           <a href="#">My Design &#9662;</a>
@@ -496,7 +600,7 @@
             <li><a href="#" onclick="showPage('graphic-design')">Graphic Design</a></li>
             <li><a href="#" onclick="showPage('motion-graphics X Animation')">Motion Graphics X Animation</a></li>
             <li><a href="#" onclick="showPage('video-edits')">Video Edits</a></li>
-            <!-- <li><a href="#" onclick="showPage('script-written')">Script Written</a></li> --!>
+            <!-- <li><a href="#" onclick="showPage('script-written')">Script Written</a></li> -->
           </ul>
         </li>
       </ul>
@@ -505,29 +609,31 @@
 
   <!-- Main Content Body -->
   <main>
-    <!-- Home Section -->
+    <!-- Full-Screen Home Section -->
     <section id="home" class="content-section active">
-      <div class="full-width-hero">
-        <img src="MY COVER.png" alt="Journalism Cover" class="hero-img-full">
-      </div>
-      
-      <h1 class="hero-title">JOURNALISM</h1>
+      <div class="home-video-stage">
+        <video
+          id="homeHeroVideo"
+          class="home-bg-video"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="auto"
+        >
+          <source src="WWWNI.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+        <div class="home-video-vignette"></div>
 
-      <div class="cards-grid">
-        <!-- Opinion Featured Card on Home -->
-        <div class="card" onclick="openArticleDirectly('opinion', 'opinion-article-1')">
-          <img src="PHOTONEWS.jpg" alt="Opinion Article Image" class="home-card-img">
-          <span class="article-tag">OPINION</span>
-          <h2 style="font-size: 1.2rem; margin-bottom: 8px;">MEDIA JOURNALISM AND THE PRESS</h2>
-          <p style="color: #d1d5db; font-size: 0.9rem;">Click to read full opinion piece on journalistic fields, ethics, and external constraints...</p>
-        </div>
-
-        <!-- Agriculture Featured Card on Home -->
-        <div class="card" onclick="openArticleDirectly('agriculture', 'tea-article-1')">
-          <img src="TEA.jpg" alt="Agriculture Article Image" class="home-card-img">
-          <span class="article-tag">AGRICULTURE</span>
-          <h2 style="font-size: 1.2rem; margin-bottom: 8px;">THE VALUE OF KENYA TEA</h2>
-          <p style="color: #d1d5db; font-size: 0.9rem;">Click to read how tea drives Kenya's agricultural economy and global market...</p>
+        <div class="home-overlay">
+          <span class="home-kicker">NICKgigi Media</span>
+          <h1 class="home-headline">JOURNALISM</h1>
+          <p class="home-subline">Investigative reporting, policy analysis, sports stories, and visual production by Nickson Ngigi.</p>
+          <div class="home-actions">
+            <button class="home-btn-primary" onclick="showPage('politics')">Explore Stories</button>
+            <button class="home-btn-secondary" id="toggleSoundBtn" type="button" onclick="toggleHomeVideoSound()">Unmute Video</button>
+          </div>
         </div>
       </div>
     </section>
@@ -579,7 +685,7 @@
           </div>
         </div>
         
-       <!-- Politics Article 3: The Election in Kenya -->
+        <!-- Politics Article 3: The Election in Kenya -->
         <div class="news-card">
           <div class="card-header">
             <img src="BOMASS.png" alt="The Election Process in Kenya" class="card-img">
@@ -590,17 +696,18 @@
             <button class="read-btn" onclick="toggleArticle('politics-article-3', this)">Read Full Article</button>
           </div>
           <div id="politics-article-3" class="full-article" style="display: none;">
-            <P>Election is a right granted by constitution for every registered voter who is a Kenyan adult to participate in electing new leaders to power by closed ballot or through referendum. As much as one might meet this condition the constitution also disqualifies any person who is declared to be of unsound mind and has not been convicted of an election offense during the proceeding five years. And one will only be allowed to be registered in one registration centre.The name and the Biometric data entered or provided during registration will be information used for verification and identification during the day of election.</P>
-            <P>Elections in Kenya are managed by the Independent Electoral and Boundary Commission(IEBC). It is the body mandated by the constitution to carry on free and fair elections and referendums. IEBC is led by Chairperson, Vice chairperson and other five commissioners making a total of seven commissioners. The current commissioners consist of the chairperson Erastus Ethekon, Vice chair,: Fahima Araphat Abdalla, Ann Njeri Nderitu, Dr.Moses Alutalala Mukwena, Marykaren Sorobit, Hassan Noor Hassan and Prof. Francis Odhiambo.</P>
-            <P>The commissioners are appointed by the president and approved by the National Assembly who only serves for one term of six years and they cannot be re-appointed.
+            <p>Election is a right granted by constitution for every registered voter who is a Kenyan adult to participate in electing new leaders to power by closed ballot or through referendum. As much as one might meet this condition the constitution also disqualifies any person who is declared to be of unsound mind and has not been convicted of an election offense during the proceeding five years. And one will only be allowed to be registered in one registration centre.The name and the Biometric data entered or provided during registration will be information used for verification and identification during the day of election.</p>
+            <p>Elections in Kenya are managed by the Independent Electoral and Boundary Commission(IEBC). It is the body mandated by the constitution to carry on free and fair elections and referendums. IEBC is led by Chairperson, Vice chairperson and other five commissioners making a total of seven commissioners. The current commissioners consist of the chairperson Erastus Ethekon, Vice chair,: Fahima Araphat Abdalla, Ann Njeri Nderitu, Dr.Moses Alutalala Mukwena, Marykaren Sorobit, Hassan Noor Hassan and Prof. Francis Odhiambo.</p>
+            <p>The commissioners are appointed by the president and approved by the National Assembly who only serves for one term of six years and they cannot be re-appointed.
 The role of the commission as stated in the constitution and IEBC act are conducting or supervising referenda and elections to any elective body or office established by the Constitution, and any other elections as prescribed by an Act of Parliament, continuous registration of citizens as voters,voter education,    the facilitation of the observation and  monitoring and evaluation of elections among other functions.
-IEBC as mandated by the constitution to monitor election from pre-election to announcement of winners of an election. They first identify the voting method that will be used and ensure that the system they will use will be accurate, verifiable, accountable and transparent. After casting of voting is done where they are the one that are incharge to ensure that there is no misconduct that happens during the voting in the polling station.</P>
-            <P>The process involves four levels of tallying. The first tallying starts at the polling station headed by the Presiding officer Assisted by Deputy Presiding officer and clacks. They count all votes and compile them in forms named “A” form that is President Form 34A, Governor form38A, Senator form36A, Woman Representative Form37A, Member of National Assembly form35A and member of county Assembly form39A. After complying they upload  the result and send them to the Constitution tallying centre before going physically to the tallying centre to take the ballot and there the forms. </P>
-            <P>The Second tallying happens in the Constituency tallying centre that is led by the Constituency Returning officer who receives all forms from 34A-39A in all constituency polling stations. They compile them and they create another form called “B” form. It is at this level where members of County Assembly( MCA) and Member of National Assembly( MP) are announced. After announcing the winner and issuing certificate they send the form in two different ways, The first part of form that is Form36B, form37B, form38B and form39B are sent to the County tallying centre that is lead by the county returning officer, the county tallying center receives all forms from the constituency of that county and compile form36B,37B and38B and form “C” forms the forms are 36C,37C and 38C this forms are for governor, senator and the Woman representative where the winners are announced and given certificates.</P>
-            <P>The other part of the forms are the 34B, and the 35B which are sent to the national tallying centre which is in BOMAS of Kenya and the IEBC Chairperson who is the Returning officer for presidential election announces the winner after compiling form34B from all 290 constituencies. He also gives the Certificate to the winner who waits for the first Tuesday after fourteen days before his declaration as the president for swearing in.</P>
+IEBC as mandated by the constitution to monitor election from pre-election to announcement of winners of an election. They first identify the voting method that will be used and ensure that the system they will use will be accurate, verifiable, accountable and transparent. After casting of voting is done where they are the one that are incharge to ensure that there is no misconduct that happens during the voting in the polling station.</p>
+            <p>The process involves four levels of tallying. The first tallying starts at the polling station headed by the Presiding officer Assisted by Deputy Presiding officer and clacks. They count all votes and compile them in forms named “A” form that is President Form 34A, Governor form38A, Senator form36A, Woman Representative Form37A, Member of National Assembly form35A and member of county Assembly form39A. After complying they upload  the result and send them to the Constitution tallying centre before going physically to the tallying centre to take the ballot and there the forms. </p>
+            <p>The Second tallying happens in the Constituency tallying centre that is led by the Constituency Returning officer who receives all forms from 34A-39A in all constituency polling stations. They compile them and they create another form called “B” form. It is at this level where members of County Assembly( MCA) and Member of National Assembly( MP) are announced. After announcing the winner and issuing certificate they send the form in two different ways, The first part of form that is Form36B, form37B, form38B and form39B are sent to the County tallying centre that is lead by the county returning officer, the county tallying center receives all forms from the constituency of that county and compile form36B,37B and38B and form “C” forms the forms are 36C,37C and 38C this forms are for governor, senator and the Woman representative where the winners are announced and given certificates.</p>
+            <p>The other part of the forms are the 34B, and the 35B which are sent to the national tallying centre which is in BOMAS of Kenya and the IEBC Chairperson who is the Returning officer for presidential election announces the winner after compiling form34B from all 290 constituencies. He also gives the Certificate to the winner who waits for the first Tuesday after fourteen days before his declaration as the president for swearing in.</p>
             <p><strong>Writer:</strong> Nickson Ngigi</p>
           </div>
         </div>
+      </div>
     </section>
 
     <section id="agriculture" class="content-section">
@@ -613,27 +720,29 @@ IEBC as mandated by the constitution to monitor election from pre-election to an
       <div class="articles-feed" id="education-feed"></div>
       
       <!-- education Article 1: Tertiary Education Funding Authority -->
-        <div class="news-card">
-          <div class="card-header">
-            <img src="TEFA.png" alt="Tertiary Education Funding Authority" class="card-img">
-            <span class="article-tag">EDUCATION</span>
-            <h2 class="bold-title">TERTIARY EDUCATION FUNDING AUTHORITY(TEFA)</h2>
-            <h3 class="date" style="font-size: 0.9rem; color: #d1d5db; margin-bottom: 12px;">14/12/2026</h3>
-            <p class="summary-statement">The bill passed by the national assembly on 3 of December 2026 over the new funding model and placement (Tertiary Education Funding Authority TEFA)bill which is expected to take shape in January next year.</p>
-            <button class="read-btn" onclick="toggleArticle('education-article-1', this)">Read Full Article</button>
-          </div>
-          <div id="education-article-1" class="full-article" style="display: none;">
-            <p>The bill passed by the national assembly on 3 of December 2026 over the new funding model and placement (Tertiary Education Funding Authority TEFA)bill which is expected to take shape in January next year. This comes after the government trialed two different models before the 2016-2022 funding which funded university through direct government capitation, under the model the students were to pay low standardised student tuition fee, Helb was given to student and there were self sponsored student, the finance was funded by government directly to public university based on programme cost and enrolled under different unit cost(DUC) model.they also relied on parallel student fund.</p>
-            <p>From 2022-May2023 a new model that focused on the programme of the student was used rather focus on the financial need of the student, the government offered 80% of programme unit (direct block capitation(DBC) and 20% by Helb, but declined due to large enrollment which left over 70 million pending bills on university.</p>
-            <p>In 2023 Variable Scholarship and loan funding VSLF model was introduced where applicants applied through Mean Testing Instrument (MTI) where applicants were placed in five different bands to receive scholarship and loan where band1 was for the needful down to 2,3,4 while 5 is less needy. The model took shape up to 2026, On July 24 a Kenya Gazette Supplement bill was received by the National Assembly.</p>
-            <p>On December 3 2026 the national Assembly passed the bill, and signed it into law on 9th December by President William Ruto over the Universal tertiary funding model act. Under the act it provides guidelines that every student or trainee admitted into public or private tertiary institution shall be eligible for an education loan with qualification required including,must be a Kenyan citizen,  Must be admitted in tertiary institution and meet the requirement of the act.
+      <div class="news-card">
+        <div class="card-header">
+          <img src="TEFA.png" alt="Tertiary Education Funding Authority" class="card-img">
+          <span class="article-tag">EDUCATION</span>
+          <h2 class="bold-title">TERTIARY EDUCATION FUNDING AUTHORITY(TEFA)</h2>
+          <h3 class="date" style="font-size: 0.9rem; color: #d1d5db; margin-bottom: 12px;">14/12/2026</h3>
+          <p class="summary-statement">The bill passed by the national assembly on 3 of December 2026 over the new funding model and placement (Tertiary Education Funding Authority TEFA)bill which is expected to take shape in January next year.</p>
+          <button class="read-btn" onclick="toggleArticle('education-article-1', this)">Read Full Article</button>
+        </div>
+        <div id="education-article-1" class="full-article" style="display: none;">
+          <p>The bill passed by the national assembly on 3 of December 2026 over the new funding model and placement (Tertiary Education Funding Authority TEFA)bill which is expected to take shape in January next year. This comes after the government trialed two different models before the 2016-2022 funding which funded university through direct government capitation, under the model the students were to pay low standardised student tuition fee, Helb was given to student and there were self sponsored student, the finance was funded by government directly to public university based on programme cost and enrolled under different unit cost(DUC) model.they also relied on parallel student fund.</p>
+          <p>From 2022-May2023 a new model that focused on the programme of the student was used rather focus on the financial need of the student, the government offered 80% of programme unit (direct block capitation(DBC) and 20% by Helb, but declined due to large enrollment which left over 70 million pending bills on university.</p>
+          <p>In 2023 Variable Scholarship and loan funding VSLF model was introduced where applicants applied through Mean Testing Instrument (MTI) where applicants were placed in five different bands to receive scholarship and loan where band1 was for the needful down to 2,3,4 while 5 is less needy. The model took shape up to 2026, On July 24 a Kenya Gazette Supplement bill was received by the National Assembly.</p>
+          <p>On December 3 2026 the national Assembly passed the bill, and signed it into law on 9th December by President William Ruto over the Universal tertiary funding model act. Under the act it provides guidelines that every student or trainee admitted into public or private tertiary institution shall be eligible for an education loan with qualification required including,must be a Kenyan citizen,  Must be admitted in tertiary institution and meet the requirement of the act.
  The funding of this model  will be moneys appropriated by the National Assembly proceeds from investments undertaken by the Authority,repayments of funds disbursed in accordance with this Act or Higher Education Loans Board Act (repealed),interest accrued from the repayments; gifts, grants, donations and endowments; and revenue from any other lawful source as stated in (clause 45).</p>
-            <p>The amount at which the student will receive has been stated as 100% funded from some leader. But under the act there is no figure pointed out to specify the funding, previous Scholarships, Helb loans will no longer be used under this funding model.
+          <p>The amount at which the student will receive has been stated as 100% funded from some leader. But under the act there is no figure pointed out to specify the funding, previous Scholarships, Helb loans will no longer be used under this funding model.
 The heat point is payment where students who are in formal employment will have to disclose their loan status to the employer where they will be required to deduct  not more than 15% of the monthly salary which was changed from 25% previously before amendment. While those who are in informal sectors will need to enter an agreement with the authority on how to pay their loans. These loans will  commence payment  within two years of completion of studies with a 4% interest cap annually. </p>
-            <p>Employers will also take part in the repayment where they will be required to write to the authority about the employee, authority will determine the amount the loanee will be deducted and with the deadline expected to happen on the 9th day of every month for loanee deduction.
+          <p>Employers will also take part in the repayment where they will be required to write to the authority about the employee, authority will determine the amount the loanee will be deducted and with the deadline expected to happen on the 9th day of every month for loanee deduction.
 Employers who fail to comply with this regulation by either not deducting or deducting from the loanee but fail to remit the deduction to the authority will be charged a sum equal to five percent of the total amount of the repayment for each month.</p>
-            <p>The bill has sparked mixed reaction as some sees it as a good model due to it being able to pay 100% to student that means they will be able to handle their Higher education easy and smooth, making higher education accessible to everybody,Likewise other are asking question about the burden the student will have when they graduate, High unemployment rate and if employed low income within the prescribed period.</p>
-             <p><strong>Writer:</strong> Nickson Ngigi</p>
+          <p>The bill has sparked mixed reaction as some sees it as a good model due to it being able to pay 100% to student that means they will be able to handle their Higher education easy and smooth, making higher education accessible to everybody,Likewise other are asking question about the burden the student will have when they graduate, High unemployment rate and if employed low income within the prescribed period.</p>
+          <p><strong>Writer:</strong> Nickson Ngigi</p>
+        </div>
+      </div>
     </section>
 
     <section id="religious" class="content-section">
@@ -651,7 +760,7 @@ Employers who fail to comply with this regulation by either not deducting or ded
             <img src="PHOTONEWS.jpg" alt="Media Journalism and the Press" class="card-img">
             <span class="article-tag">OPINION</span>
             <h2 class="bold-title">MEDIA JOURNALISM AND THE PRESS</h2>
-             <p class="summary-statement">A journalistic field is a space of culture production that is created and consb.</p>
+            <p class="summary-statement">A journalistic field is a space of culture production that is created and consb.</p>
             <button class="read-btn" onclick="toggleArticle('opinion-article-1', this)">Read Full Article</button>
           </div>
           <div id="opinion-article-1" class="full-article" style="display: none;">
@@ -667,27 +776,27 @@ Employers who fail to comply with this regulation by either not deducting or ded
           </div>
         </div>
 
-          <!-- Opinion Article 2: AI and future -->
+        <!-- Opinion Article 2: AI and future -->
         <div class="news-card">
           <div class="card-header">
             <img src="AI.jfif" alt="Can AI replace humanity" class="card-img">
             <span class="article-tag">OPINION</span>
             <h2 class="bold-title">CAN AI REPLACE HUMANITY?</h2>
-             <h3 class="date" style="font-size: 0.9rem; color: #d1d5db; margin-bottom: 12px;">12/11/2026</h3>
+            <h3 class="date" style="font-size: 0.9rem; color: #d1d5db; margin-bottom: 12px;">12/11/2026</h3>
             <p class="summary-statement">The conversation about AI is a topic that cannot be ignored more especially at a time when everybody is using it and learning how to use it more so companies shifting to it.</p>
             <button class="read-btn" onclick="toggleArticle('opinion-article-2', this)">Read Full Article</button>
           </div>
-             <div id="opinion-article-2" class="full-article" style="display: none;">
-               <P>The conversation about AI is a topic that cannot be ignored more especially at a time when everybody is using it and learning how to use it more so companies shifting to it,  developers  learning  how to code and bring it to life (AI) alongside other expertise areas,</P>
-               <P>When we talk about AI it is not only a  boat in business or   ask question and they respond we are talking about  a system or a world that has everything, from medicine, law, engineering all fields you know controlled by a single app, web or a software and that is a threat because if a system knows everything what makes it impossible  own the world. This is a human computer. Just imagine you knowing everything?
-But this conversation I will break it into two angles: the positive side and the negative side because as you praise or condemn it you need to view it in all angles. When i talk of positivity am talking about things to do with Smart Farm which is a technological approach in the way it is improving agriculture that is the use of tool like drone which help in monitoring a plantation, Automated irrigation, internet of thing which is the brain and steering mechanism that matches water, fertilizer, seed ,and crop protection in real time among other tools, it is also  important in data analysis on farm and other sectors. </P>
-               <P>Companies have not been left out since they have benefited in it  example we are talking about organization like safaricom Zuri,Kenya Revenue Authority(KRA) using Shuru,  International Organization  Like Adobe Inc utilising it when it comes to offering it client who uses it softwares, some help in translation, education, analysis research, they are incredibly important and their uses cannot be despised more especially in the current generation or world, but  at some point most of the advantages that   AI provides it knowably comes with a negative on the same area example in smart farm, data analyst will be rarely needed which destroys the nature and employment rate, We recently had about a developer Brandon Thomas who developed artcraft a craft version of Adobe Inc which  makes it  open source, that  he created using  AI assistance, this  kills an original organization which have  thousand of  worker to a single individual in a room.</P>
-               <P>Music, Videos,Designers it taking all corners of world industries, in short  it bringing inclusivity Since an organization will only need an AI to act as it teller, service person, one only need to generate a movie,series or shows of his interest or even music killing original creators, but the question is if we switch to AI will it provide meal on the table, How many of those AI do really pay somebody, The job are being killed but there is no solution on one’s income.</P>
-               <P>AI is killing the social life of people not now but slow which will affect the future generation, UBTec Robotic a compony based in china launched first Loneliness Humanoid Robot in June 30 2026 which gives you company when you are alone if i have this how will i be interested in the mass since they respond, agree on your opinion and very friendly,Scientist recently said that there is a technology where ones skin cells  can become eggs or sperms which can be used to undergo a process to form a child, by  this the social life of a human will be killed and in his place AI will take it.
-There is a lot coming out from technology and we see them as problem solvers  but it is a disease that might not affect us now but to a generation that will come who will find a world controlled by robots and informed by AI.</P>
-              <P>But as much as its negative effect is a threat we cannot assume the positive it has. But for us to ensure we have a future that will use AI and still have positive outcomes , the time  for regulation is now when the womb is growing. This will help the future find a safer AI that will respond to us not vice versa.</P>
-                <p><strong>Writer:</strong> Nickson Ngigi</p>
-         </div>
+          <div id="opinion-article-2" class="full-article" style="display: none;">
+            <p>The conversation about AI is a topic that cannot be ignored more especially at a time when everybody is using it and learning how to use it more so companies shifting to it,  developers  learning  how to code and bring it to life (AI) alongside other expertise areas,</p>
+            <p>When we talk about AI it is not only a  boat in business or   ask question and they respond we are talking about  a system or a world that has everything, from medicine, law, engineering all fields you know controlled by a single app, web or a software and that is a threat because if a system knows everything what makes it impossible  own the world. This is a human computer. Just imagine you knowing everything?
+But this conversation I will break it into two angles: the positive side and the negative side because as you praise or condemn it you need to view it in all angles. When i talk of positivity am talking about things to do with Smart Farm which is a technological approach in the way it is improving agriculture that is the use of tool like drone which help in monitoring a plantation, Automated irrigation, internet of thing which is the brain and steering mechanism that matches water, fertilizer, seed ,and crop protection in real time among other tools, it is also  important in data analysis on farm and other sectors. </p>
+            <p>Companies have not been left out since they have benefited in it  example we are talking about organization like safaricom Zuri,Kenya Revenue Authority(KRA) using Shuru,  International Organization  Like Adobe Inc utilising it when it comes to offering it client who uses it softwares, some help in translation, education, analysis research, they are incredibly important and their uses cannot be despised more especially in the current generation or world, but  at some point most of the advantages that   AI provides it knowably comes with a negative on the same area example in smart farm, data analyst will be rarely needed which destroys the nature and employment rate, We recently had about a developer Brandon Thomas who developed artcraft a craft version of Adobe Inc which  makes it  open source, that  he created using  AI assistance, this  kills an original organization which have  thousand of  worker to a single individual in a room.</p>
+            <p>Music, Videos,Designers it taking all corners of world industries, in short  it bringing inclusivity Since an organization will only need an AI to act as it teller, service person, one only need to generate a movie,series or shows of his interest or even music killing original creators, but the question is if we switch to AI will it provide meal on the table, How many of those AI do really pay somebody, The job are being killed but there is no solution on one’s income.</p>
+            <p>AI is killing the social life of people not now but slow which will affect the future generation, UBTec Robotic a compony based in china launched first Loneliness Humanoid Robot in June 30 2026 which gives you company when you are alone if i have this how will i be interested in the mass since they respond, agree on your opinion and very friendly,Scientist recently said that there is a technology where ones skin cells  can become eggs or sperms which can be used to undergo a process to form a child, by  this the social life of a human will be killed and in his place AI will take it.
+There is a lot coming out from technology and we see them as problem solvers  but it is a disease that might not affect us now but to a generation that will come who will find a world controlled by robots and informed by AI.</p>
+            <p>But as much as its negative effect is a threat we cannot assume the positive it has. But for us to ensure we have a future that will use AI and still have positive outcomes , the time  for regulation is now when the womb is growing. This will help the future find a safer AI that will respond to us not vice versa.</p>
+            <p><strong>Writer:</strong> Nickson Ngigi</p>
+          </div>
         </div>
         
       </div>
@@ -716,25 +825,25 @@ There is a lot coming out from technology and we see them as problem solvers  bu
           </div>
         </div>
 
-           <!-- Sports Article 2: Grand Slam Tennis Tournament -->
+        <!-- Sports Article 2: Grand Slam Tennis Tournament -->
         <div class="news-card">
           <div class="card-header">
             <img src="GADSL.png" alt="Grand Slam Tennis Tournament" class="card-img">
             <span class="article-tag">SPORTS</span>
             <h2 class="bold-title">TENNIS GRAND SLAM TOURNAMENT</h2>
-             <h3 class="date" style="font-size: 0.9rem; color: #d1d5db; margin-bottom: 12px;">18/12/2026</h3>
+            <h3 class="date" style="font-size: 0.9rem; color: #d1d5db; margin-bottom: 12px;">18/12/2026</h3>
             <p class="summary-statement">Grand slam tennis involves competition within four different tournaments, the tournaments are held in different countries, with different times across the year. The price, playing surface differ across the competition.</p>
             <button class="read-btn" onclick="toggleArticle('sports-article-2', this)">Read Full Article</button>
           </div>
-             <div id="sports-article-2" class="full-article" style="display: none;">
-               <p>Grand slam tennis involves competition within four different tournaments, the tournaments are held in different countries, with different times across the year. The price, playing surface differ across the competition.
-These four tournaments are,The Australian open, which opens the grand slam tournament as the first tournament in a calendar year, it happens between late January and early February. It normally played on a hard court in Melbourne park. It started in 1905 as an Australasian Championship until 1927 where it became the Australian Championship. The Championship involves single’s, double’s for both men and women mixed doubles. It follow rules of five sets that are used for men and three sets that are used by women, seven point tiebreaker is used in a  standard match uses while ten points tiebreaker used in final deciding match that is if the set ended up with 6-6 where the rules states you have to win a set by leading with 2- points but the end result being recorded as 7-6. The price for the winner in this tournament is around US$2.79million(ksh363.68million). The latest winners are  men's singles Carlos Alcaraz who defeated the one of the greatest of the game Novak Djokovic  which made him have a career grand slam by winning all four tennis grand slams. Elena Rybakina won the women's singles in a highly contested match defeating Aryna Sabalanka. Christian Harrison and Neal Skupski won Mens double, Elise Merens and Zhang Shual won Women's Double while Oliver Godecki and John Peers won the Mix double.</p> <p>
- The french open which is commonly known as the Roland Carros, it's the second grand of the tournament held in Paris France in late May and early June. It is played on clay courts. It was first played in 1891 and leiter in 1925 became a grand slam event. The tournament is similar to the Australian open only with the court and the prize money which is US$3.01million(Ksh391.22million). The latest winners are men's singles Alexander Zverev and Mirra Andreeva in women's singles making them their first grand slam trophy among other winners.</p>
-               <p>Wimbledon played in the United Kingdom the oldest of all and being the third of the tournament played in late June and Early July. originated in the 1800s and later designated a major championship in 1937. The tournament is played in grass courts and it has a strict dressing code for players where they are needed to dress all in white. In terms of point and tie breaker the rules are the same, the price for the tournament is US$4.61million(KSh599.62Million). The latest winners are Jannick Sinner who won the men's single and Linda Noskova who won his first grand slam in women's singles.</p>
-               <p>US open as the names of this tournament sound it held in United State being the fourth and the land grand slam played between late August and early September, first played in 1881 in grass court before moving to hard court in 1978, the rule on tiebreaker are the same but the price money are different which is US$5.5(Ksh717.04million) making it the most expensive tournament. Latest winners Alexander Zverev in men single ending his year with a double that is US open and french Open while on women Single Elena Rybakina defeated Aryana Sabalanka for a second time to win a double that is the US open and Australian open among other winners in different categories.</p>
-               <p>Winning all grand slam events in different years is referred to as a career grand slam while winning all of them in a single calendar year is called calendar grand slam.</p>
-                 <p><strong>Writer:</strong> Nickson Ngigi</p>
-         </div>
+          <div id="sports-article-2" class="full-article" style="display: none;">
+            <p>Grand slam tennis involves competition within four different tournaments, the tournaments are held in different countries, with different times across the year. The price, playing surface differ across the competition.
+These four tournaments are,The Australian open, which opens the grand slam tournament as the first tournament in a calendar year, it happens between late January and early February. It normally played on a hard court in Melbourne park. It started in 1905 as an Australasian Championship until 1927 where it became the Australian Championship. The Championship involves single’s, double’s for both men and women mixed doubles. It follow rules of five sets that are used for men and three sets that are used by women, seven point tiebreaker is used in a  standard match uses while ten points tiebreaker used in final deciding match that is if the set ended up with 6-6 where the rules states you have to win a set by leading with 2- points but the end result being recorded as 7-6. The price for the winner in this tournament is around US$2.79million(ksh363.68million). The latest winners are  men's singles Carlos Alcaraz who defeated the one of the greatest of the game Novak Djokovic  which made him have a career grand slam by winning all four tennis grand slams. Elena Rybakina won the women's singles in a highly contested match defeating Aryna Sabalanka. Christian Harrison and Neal Skupski won Mens double, Elise Merens and Zhang Shual won Women's Double while Oliver Godecki and John Peers won the Mix double.</p>
+            <p>The french open which is commonly known as the Roland Carros, it's the second grand of the tournament held in Paris France in late May and early June. It is played on clay courts. It was first played in 1891 and leiter in 1925 became a grand slam event. The tournament is similar to the Australian open only with the court and the prize money which is US$3.01million(Ksh391.22million). The latest winners are men's singles Alexander Zverev and Mirra Andreeva in women's singles making them their first grand slam trophy among other winners.</p>
+            <p>Wimbledon played in the United Kingdom the oldest of all and being the third of the tournament played in late June and Early July. originated in the 1800s and later designated a major championship in 1937. The tournament is played in grass courts and it has a strict dressing code for players where they are needed to dress all in white. In terms of point and tie breaker the rules are the same, the price for the tournament is US$4.61million(KSh599.62Million). The latest winners are Jannick Sinner who won the men's single and Linda Noskova who won his first grand slam in women's singles.</p>
+            <p>US open as the names of this tournament sound it held in United State being the fourth and the land grand slam played between late August and early September, first played in 1881 in grass court before moving to hard court in 1978, the rule on tiebreaker are the same but the price money are different which is US$5.5(Ksh717.04million) making it the most expensive tournament. Latest winners Alexander Zverev in men single ending his year with a double that is US open and french Open while on women Single Elena Rybakina defeated Aryana Sabalanka for a second time to win a double that is the US open and Australian open among other winners in different categories.</p>
+            <p>Winning all grand slam events in different years is referred to as a career grand slam while winning all of them in a single calendar year is called calendar grand slam.</p>
+            <p><strong>Writer:</strong> Nickson Ngigi</p>
+          </div>
         </div>
         
       </div>
@@ -744,33 +853,32 @@ These four tournaments are,The Australian open, which opens the grand slam tourn
       <h1 class="section-title">History</h1>
       <div class="articles-feed" id="history-feed"></div>
       
-       <!-- history Article 1: United nations-->
-        <div class="news-card">
-          <div class="card-header">
-            <img src="UNFLG.png" alt="United Nation" class="card-img">
-            <span class="article-tag">HISTORY</span>
-            <h2 class="bold-title">THE UNITED NATION</h2>
-             <h3 class="date" style="font-size: 0.9rem; color: #d1d5db; margin-bottom: 12px;">16/12/2026</h3>
-            <p class="summary-statement">The word United Nation was first used in 1942to  describe the Allied Power who were fighting the axis power.</p>
-            <button class="read-btn" onclick="toggleArticle('history-article-2', this)">Read Full Article</button>
-          </div>
-             <div id="history-article-2" class="full-article" style="display: none;">
-               <p>The word United Nation was first used in 1942to  describe the Allied Power who were fighting the axis power. These powers were alliances from which Allied power was a global alliance with the main members being the United Kingdom(UK), United State(US), China and Soviet Union(currently  Russia). The Axis Powers were Germany led by Adolf Hitler, Imperial Japan led by Empire Hirohito and Fascist Italy led by Bennito Mussolini.</p>
-               <p>In 1944 the alliance held talks in Dumbarton USA where they discussed the failure of the League of Nations  and they also agreed that the new organisation should have a more powerful than the league of nations and it was to be called the Security Council.  But they had a disagreement over power to  prevent Action of one member of Security council(Veto)
+      <!-- history Article 1: United nations-->
+      <div class="news-card">
+        <div class="card-header">
+          <img src="UNFLG.png" alt="United Nation" class="card-img">
+          <span class="article-tag">HISTORY</span>
+          <h2 class="bold-title">THE UNITED NATION</h2>
+          <h3 class="date" style="font-size: 0.9rem; color: #d1d5db; margin-bottom: 12px;">16/12/2026</h3>
+          <p class="summary-statement">The word United Nation was first used in 1942to  describe the Allied Power who were fighting the axis power.</p>
+          <button class="read-btn" onclick="toggleArticle('history-article-2', this)">Read Full Article</button>
+        </div>
+        <div id="history-article-2" class="full-article" style="display: none;">
+          <p>The word United Nation was first used in 1942to  describe the Allied Power who were fighting the axis power. These powers were alliances from which Allied power was a global alliance with the main members being the United Kingdom(UK), United State(US), China and Soviet Union(currently  Russia). The Axis Powers were Germany led by Adolf Hitler, Imperial Japan led by Empire Hirohito and Fascist Italy led by Bennito Mussolini.</p>
+          <p>In 1944 the alliance held talks in Dumbarton USA where they discussed the failure of the League of Nations  and they also agreed that the new organisation should have a more powerful than the league of nations and it was to be called the Security Council.  But they had a disagreement over power to  prevent Action of one member of Security council(Veto)
 In February 4-11 1945 a conference held in Yatra USSR where they discussed the end of world war two, they also discussed the  proposed UN where they agreed that each of the powers would have the right to veto.</p>
-               <p>In 15April-26June a meeting was held in San Francisco where they worked out the basis of the UN and UN charter to be signed by all member countries where the first conference of the UN General Assembly was held on London in 1945 October but the headquarter was established in New York in late 1946.
+          <p>In 15April-26June a meeting was held in San Francisco where they worked out the basis of the UN and UN charter to be signed by all member countries where the first conference of the UN General Assembly was held on London in 1945 October but the headquarter was established in New York in late 1946.
 The United Nation(UN) has six organs: The General Assembly, Security council, secretariat, International Court of Justice, Trusteeship council and the Economy and the Social Council. Each of this Orgn has  a role to play where:
 The General Assembly consists of a representative from each member country, there are six Official languages but translation is available for non-speakers including, English,Arabic,French,Chinese,Russian and Spanish.they meet once per year in September.  They also  elect the security council.</p>
-               <p>The Security council  consist of fifteen member where five of those member are permanent who are USA,Russia,Britain,France and China,other ten members are elected by the General Assembly and serves  two year term, where five of this elected members comes from Africa and Asia, Two from Latin America, one from East Europe and the other two comes from Western Europe and Associated Countries.
+          <p>The Security council  consist of fifteen member where five of those member are permanent who are USA,Russia,Britain,France and China,other ten members are elected by the General Assembly and serves  two year term, where five of this elected members comes from Africa and Asia, Two from Latin America, one from East Europe and the other two comes from Western Europe and Associated Countries.
  The main task is to try to promote peace and security in the world.
 The Secretariat which is responsible for day to day Activities led by the Secretary General who is elected by the General Assembly after recommendation by the Security Council. The Secretary General comes from the minority  or countries with less military powers.</p>
-               <p>The International Court of Justice which has it headquarters in Hague,Netherlands which has 15Judges  with the president and the deputy president(Prof.Phoebe Okowa the first Kenyan to be in the bench after appointed by the Security council and General Assembly to fill a gap by Somali jurist Abdulqawi Ahmed Yusuf and later in 2026 won a full nine years term starting February 6 2027). The role of the Court is to deal with international relations, dispute for example  a state with another state,treaty or conflict.
+          <p>The International Court of Justice which has it headquarters in Hague,Netherlands which has 15Judges  with the president and the deputy president(Prof.Phoebe Okowa the first Kenyan to be in the bench after appointed by the Security council and General Assembly to fill a gap by Somali jurist Abdulqawi Ahmed Yusuf and later in 2026 won a full nine years term starting February 6 2027). The role of the Court is to deal with international relations, dispute for example  a state with another state,treaty or conflict.
 The Trusteeship Council whose main role is to  supervise UN Trust Territories  and ensure that adequate preparation was being made for the independence of former colonial possessions.</p>
-               <p>Economic and Social Culture (ECOSCO) which has 54 members where membership is as follows Africa 14members, Western Europe 13members, Asia 11Members, Latin America 10Members and Eastern Europe 6Members. They meet twice a year in New York and Geneva to lay down policy on economics, social, Culture and Humanitarian problems. Coordinate work between the UN and its specialized agencies may also work in cooperation with non UN voluntary and non governmental organisations. The ECOSOC have commissioners of particular concern which are Commission on Statistical,  Commission on population, commission for social development, commission on human rights,commission on status of women, commission on Narcotic drugs.</p>
-               <p>The United Nations has other bodies such as the International Atomic Energy Agency which promotes peaceful use of atomic energy and its use in the military, World Health Organisation(WHO), World Food council(WFC) among many others.
+          <p>Economic and Social Culture (ECOSCO) which has 54 members where membership is as follows Africa 14members, Western Europe 13members, Asia 11Members, Latin America 10Members and Eastern Europe 6Members. They meet twice a year in New York and Geneva to lay down policy on economics, social, Culture and Humanitarian problems. Coordinate work between the UN and its specialized agencies may also work in cooperation with non UN voluntary and non governmental organisations. The ECOSOC have commissioners of particular concern which are Commission on Statistical,  Commission on population, commission for social development, commission on human rights,commission on status of women, commission on Narcotic drugs.</p>
+          <p>The United Nations has other bodies such as the International Atomic Energy Agency which promotes peaceful use of atomic energy and its use in the military, World Health Organisation(WHO), World Food council(WFC) among many others.
 The funding of the UN comes from its members of the state paying a percentage of total budget according to the assessment.</p>
-                  <p><strong>Writer:</strong> Nickson Ngigi</p>
-          </div>
+          <p><strong>Writer:</strong> Nickson Ngigi</p>
         </div>
       </div>
     </section>
@@ -794,60 +902,60 @@ The funding of the UN comes from its members of the state paying a percentage of
       <div class="cards-grid" id="motion-grid"></div>
     </section>
 
-     <!-- Video Edits -->
-<section id="video-edits" class="content-section">
-  <h1 class="section-title">Video Edits</h1>
-  <p style="margin-bottom: 20px; color: #d1d5db;">Professional video production and color grading.</p>
-  <div class="cards-grid" id="video-edits-grid"></div>
+    <!-- Video Edits -->
+    <section id="video-edits" class="content-section">
+      <h1 class="section-title">Video Edits</h1>
+      <p style="margin-bottom: 20px; color: #d1d5db;">Professional video production and color grading.</p>
+      <div class="cards-grid" id="video-edits-grid"></div>
 
-  <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start;">
-    <!-- Left Video -->
-    <div class="news-card" style="flex: 1 1 320px; max-width: 480px; margin: 0;">
-      <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border: 2px solid #e5e7eb; border-radius: 8px;">
-        <iframe
-          src="https://drive.google.com/file/d/1XlZtnooYqCNaUkK2XyJvBFUJ2Ul7-VrF/preview"
-          style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;"
-          allow="autoplay; fullscreen"
-          allowfullscreen
-          loading="lazy"
-          title="Video Edit 1 Preview">
-        </iframe>
-      </div>
-      <div style="margin-top: 10px;">
-        <a
-          href="https://drive.google.com/file/d/1XlZtnooYqCNaUkK2XyJvBFUJ2Ul7-VrF/view?usp=sharing"
-          target="_blank"
-          rel="noopener noreferrer"
-          style="color: inherit; text-decoration: none; background: none;">
-          Edited by Nickson Ngigi
-        </a>
-      </div>
-    </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start;">
+        <!-- Left Video -->
+        <div class="news-card" style="flex: 1 1 320px; max-width: 480px; margin: 0;">
+          <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border: 2px solid #e5e7eb; border-radius: 8px;">
+            <iframe
+              src="https://drive.google.com/file/d/1XlZtnooYqCNaUkK2XyJvBFUJ2Ul7-VrF/preview"
+              style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;"
+              allow="autoplay; fullscreen"
+              allowfullscreen
+              loading="lazy"
+              title="Video Edit 1 Preview">
+            </iframe>
+          </div>
+          <div style="margin-top: 10px;">
+            <a
+              href="https://drive.google.com/file/d/1XlZtnooYqCNaUkK2XyJvBFUJ2Ul7-VrF/view?usp=sharing"
+              target="_blank"
+              rel="noopener noreferrer"
+              style="color: inherit; text-decoration: none; background: none;">
+              Edited by Nickson Ngigi
+            </a>
+          </div>
+        </div>
 
-    <!-- Right Video -->
-    <div class="news-card" style="flex: 1 1 320px; max-width: 480px; margin: 0;">
-      <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border: 2px solid #e5e7eb; border-radius: 8px;">
-        <iframe
-          src="https://drive.google.com/file/d/1JaiFcI17qeSB_wturWTTVkBJvGRqPax0/preview"
-          style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;"
-          allow="autoplay; fullscreen"
-          allowfullscreen
-          loading="lazy"
-          title="Video Edit 2 Preview">
-        </iframe>
+        <!-- Right Video -->
+        <div class="news-card" style="flex: 1 1 320px; max-width: 480px; margin: 0;">
+          <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border: 2px solid #e5e7eb; border-radius: 8px;">
+            <iframe
+              src="https://drive.google.com/file/d/1JaiFcI17qeSB_wturWTTVkBJvGRqPax0/preview"
+              style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;"
+              allow="autoplay; fullscreen"
+              allowfullscreen
+              loading="lazy"
+              title="Video Edit 2 Preview">
+            </iframe>
+          </div>
+          <div style="margin-top: 10px;">
+            <a
+              href="https://drive.google.com/file/d/1JaiFcI17qeSB_wturWTTVkBJvGRqPax0/view?usp=sharing"
+              target="_blank"
+              rel="noopener noreferrer"
+              style="color: inherit; text-decoration: none; background: none;">
+              Edited by Nickson Ngigi
+            </a>
+          </div>
+        </div>
       </div>
-      <div style="margin-top: 10px;">
-        <a
-          href="https://drive.google.com/file/d/1JaiFcI17qeSB_wturWTTVkBJvGRqPax0/view?usp=sharing"
-          target="_blank"
-          rel="noopener noreferrer"
-          style="color: inherit; text-decoration: none; background: none;">
-          Edited by Nickson Ngigi
-        </a>
-      </div>
-    </div>
-  </div>
-</section>
+    </section>
 
     <!-- Script Written Page -->
     <section id="script-written" class="content-section">
@@ -886,6 +994,29 @@ The funding of the UN comes from its members of the state paying a percentage of
       if (navLinks) navLinks.classList.remove('active-menu');
       const target = document.getElementById(pageId);
       if (target) target.classList.add('active');
+
+      document.body.classList.toggle('home-active', pageId === 'home');
+
+      const homeVideo = document.getElementById('homeHeroVideo');
+      if (homeVideo) {
+        if (pageId === 'home') {
+          homeVideo.play().catch(() => {});
+        } else {
+          homeVideo.pause();
+        }
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleHomeVideoSound() {
+      const video = document.getElementById('homeHeroVideo');
+      const btn = document.getElementById('toggleSoundBtn');
+      if (!video || !btn) return;
+      video.muted = !video.muted;
+      btn.textContent = video.muted ? 'Unmute Video' : 'Mute Video';
+      if (!video.muted) {
+        video.play().catch(() => {});
+      }
     }
 
     function toggleArticle(articleId, btn) {
@@ -901,7 +1032,6 @@ The funding of the UN comes from its members of the state paying a percentage of
       }
     }
 
-    // Opens a section from Home page and expands the article body automatically
     function openArticleDirectly(sectionId, articleId) {
       showPage(sectionId);
       const articleBody = document.getElementById(articleId);
@@ -976,7 +1106,6 @@ The funding of the UN comes from its members of the state paying a percentage of
 
     // AUTOMATIC RENDERERS
     window.addEventListener('DOMContentLoaded', () => {
-      // Render Graphic Design Gallery
       const graphicGrid = document.getElementById('graphic-grid');
       if (graphicGrid) {
         graphicGrid.innerHTML = graphicImages.map(img => `
@@ -986,7 +1115,6 @@ The funding of the UN comes from its members of the state paying a percentage of
         `).join('');
       }
 
-      // Render Motion Graphics Videos
       const motionGrid = document.getElementById('motion-grid');
       if (motionGrid) {
         motionGrid.innerHTML = motionVideos.map(v => {
@@ -1009,7 +1137,6 @@ The funding of the UN comes from its members of the state paying a percentage of
         }).join('');
       }
 
-      // Render Agriculture Articles Feed
       const agFeed = document.getElementById('agriculture-feed');
       if (agFeed) {
         agFeed.innerHTML = agricultureArticles.map(a => `
@@ -1030,4 +1157,4 @@ The funding of the UN comes from its members of the state paying a percentage of
     });
   </script>
 </body>
-</html> 
+</html>
