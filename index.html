@@ -18,8 +18,10 @@
       background-color: #0b132b;
       color: #ffffff;
       min-height: 100vh;
+      min-height: 100dvh;
       display: flex;
       flex-direction: column;
+      overflow-x: hidden;
     }
 
     /* Top Navigation (Red Background) */
@@ -114,15 +116,12 @@
       display: block;
     }
 
-    /* Full-Screen Home Video Stage */
+    /* Full-Screen Clean Video Home */
     body.home-active main {
-      max-width: none;
+      max-width: 100%;
+      width: 100%;
       padding: 0;
       margin: 0;
-    }
-
-    body.home-active footer {
-      display: none;
     }
 
     .home-video-stage {
@@ -130,113 +129,17 @@
       width: 100%;
       height: calc(100vh - 73px);
       height: calc(100dvh - 73px);
-      min-height: 520px;
+      min-height: 420px;
       overflow: hidden;
       background-color: #000000;
     }
 
     .home-bg-video {
-      position: absolute;
-      inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
       object-position: center;
       display: block;
-    }
-
-    .home-video-vignette {
-      position: absolute;
-      inset: 0;
-      background:
-        linear-gradient(to top, rgba(0, 0, 0, 0.78) 0%, rgba(0, 0, 0, 0.18) 45%, rgba(0, 0, 0, 0.35) 100%);
-      pointer-events: none;
-    }
-
-    .home-overlay {
-      position: relative;
-      z-index: 2;
-      height: 100%;
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 36px 24px 48px;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      align-items: flex-start;
-      gap: 14px;
-    }
-
-    .home-kicker {
-      background-color: #e50914;
-      color: #ffffff;
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      padding: 5px 12px;
-      border-radius: 3px;
-    }
-
-    .home-headline {
-      font-size: clamp(2.4rem, 6vw, 4.75rem);
-      font-weight: 900;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      line-height: 1.02;
-      text-shadow: 0 6px 24px rgba(0, 0, 0, 0.65);
-    }
-
-    .home-subline {
-      max-width: 580px;
-      font-size: clamp(1rem, 2vw, 1.2rem);
-      color: #e5e7eb;
-      line-height: 1.5;
-      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
-    }
-
-    .home-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 8px;
-    }
-
-    .home-btn-primary {
-      background-color: #e50914;
-      color: #ffffff;
-      border: none;
-      padding: 12px 22px;
-      border-radius: 4px;
-      font-weight: 700;
-      font-size: 0.9rem;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      cursor: pointer;
-      transition: background-color 0.2s ease, transform 0.2s ease;
-    }
-
-    .home-btn-primary:hover {
-      background-color: #b20710;
-      transform: translateY(-1px);
-    }
-
-    .home-btn-secondary {
-      background-color: rgba(11, 19, 43, 0.78);
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.45);
-      padding: 12px 20px;
-      border-radius: 4px;
-      font-weight: 600;
-      font-size: 0.9rem;
-      cursor: pointer;
-      backdrop-filter: blur(6px);
-      transition: background-color 0.2s ease, border-color 0.2s ease;
-    }
-
-    .home-btn-secondary:hover {
-      background-color: rgba(255, 255, 255, 0.16);
-      border-color: #ffffff;
     }
 
     /* Main Content Area */
@@ -298,7 +201,6 @@
       box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
     }
 
-    /* Universal Responsive Embed Containers */
     .video-container {
       position: relative;
       width: 100%;
@@ -536,17 +438,7 @@
       .home-video-stage {
         height: calc(100vh - 67px);
         height: calc(100dvh - 67px);
-        min-height: 460px;
-      }
-
-      .home-overlay {
-        padding: 24px 18px 34px;
-        align-items: center;
-        text-align: center;
-      }
-
-      .home-actions {
-        justify-content: center;
+        min-height: 360px;
       }
 
       .bold-title {
@@ -609,7 +501,7 @@
 
   <!-- Main Content Body -->
   <main>
-    <!-- Full-Screen Home Section -->
+    <!-- Full-Screen Clean Home Section -->
     <section id="home" class="content-section active">
       <div class="home-video-stage">
         <video
@@ -624,17 +516,6 @@
           <source src="WWWNI.mp4" type="video/mp4">
           Your browser does not support the video tag.
         </video>
-        <div class="home-video-vignette"></div>
-
-        <div class="home-overlay">
-          <span class="home-kicker">NICKgigi Media</span>
-          <h1 class="home-headline">JOURNALISM</h1>
-          <p class="home-subline">Investigative reporting, policy analysis, sports stories, and visual production by Nickson Ngigi.</p>
-          <div class="home-actions">
-            <button class="home-btn-primary" onclick="showPage('politics')">Explore Stories</button>
-            <button class="home-btn-secondary" id="toggleSoundBtn" type="button" onclick="toggleHomeVideoSound()">Unmute Video</button>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -1006,17 +887,6 @@ The funding of the UN comes from its members of the state paying a percentage of
         }
       }
       window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function toggleHomeVideoSound() {
-      const video = document.getElementById('homeHeroVideo');
-      const btn = document.getElementById('toggleSoundBtn');
-      if (!video || !btn) return;
-      video.muted = !video.muted;
-      btn.textContent = video.muted ? 'Unmute Video' : 'Mute Video';
-      if (!video.muted) {
-        video.play().catch(() => {});
-      }
     }
 
     function toggleArticle(articleId, btn) {
